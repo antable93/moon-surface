@@ -15,6 +15,19 @@ npm run build    # moon.html, one self-contained page that also opens from file:
 
 Needs a recent Chrome with WebGPU. Heights use `float32-filterable` when the GPU has it; without it they fall back to fp16 and show 1 m contour steps.
 
+## Embed
+
+```html
+<iframe
+  src="https://example.com/moon.html?ui=0"
+  title="Moon surface"
+  allow="fullscreen"
+  style="width: 100%; height: 100vh; border: 0"
+></iframe>
+```
+
+The development server sends `Content-Security-Policy: frame-ancestors *`. For static hosting, configure the same response header; `frame-ancestors` does not work from an HTML meta tag. Do not set `X-Frame-Options: DENY` or `SAMEORIGIN`.
+
 ## Controls
 
 | Input | Action |
