@@ -5,6 +5,7 @@ import { GEN, DERIV, HEIGHT_MIPS, SCALAR_MIPS, MAT_MIPS } from './wgsl/gen.js';
 import { TERRAIN, PROBE, SHADOW_MAP } from './wgsl/terrain.js';
 import { SKY } from './wgsl/sky.js';
 import { BLOOM_DOWN, BLOOM_UP, COMPOSITE } from './wgsl/post.js';
+import { installEmbedControls } from './embed-controls.js';
 
 const qs = new URLSearchParams(location.search);
 const DBG = Number(qs.get('dbg')) || 0;
@@ -452,6 +453,7 @@ async function main() {
   let grounded = false;
 
   const keys = Object.create(null);
+  const embedControls = installEmbedControls(qs.get('parentOrigin'));
   addEventListener('keydown', (e) => {
     keys[e.code] = true;
     if (e.code === 'KeyH') panel.classList.toggle('hidden');
@@ -479,7 +481,7 @@ async function main() {
     const fovTarget = (zoomed ? 6 : P.fov) * D2R;
     cam.fovY += (fovTarget - cam.fovY) * Math.min(1, dt * 8);
     const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw), cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
-    const fwd = (keys.KeyW ? 1 : 0) - (keys.KeyS ? 1 : 0);
+    const fwd = (keys.KeyW || embedControls.forward ? 1 : 0) - (keys.KeyS ? 1 : 0);
     const str = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0);
     const boost = keys.ShiftLeft || keys.ShiftRight ? 5 : 1;
     if (walking) {

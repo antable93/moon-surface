@@ -28,6 +28,27 @@ Needs a recent Chrome with WebGPU. Heights use `float32-filterable` when the GPU
 
 The development server sends `Content-Security-Policy: frame-ancestors *`. For static hosting, configure the same response header; `frame-ancestors` does not work from an HTML meta tag. Do not set `X-Frame-Options: DENY` or `SAMEORIGIN`.
 
+### Embedded forward movement
+
+Add `parentOrigin` to the iframe URL, set to the embedding page's exact HTTP(S) origin
+(for example `?ui=0&parentOrigin=http%3A%2F%2Flocalhost%3A5187`).
+The renderer accepts messages only from that origin and its direct parent window.
+It sends `{ type: 'moon-surface:controls-ready' }` when its input bridge is installed,
+and replies with the same acknowledgment to `{ type: 'moon-surface:hello' }`.
+This acknowledgment is not a first-rendered-frame signal.
+
+The parent can hold or release forward movement using
+`{ type: 'moon-surface:key', code: 'KeyW', pressed: true }` or `pressed: false`,
+sent with `iframe.contentWindow.postMessage(message, rendererOrigin)`.
+No other keys or commands are accepted. This uses the existing W movement behavior
+without requiring focus, synthetic keyboard events, or pointer lock.
+Standalone keyboard and right-drag controls are unchanged.
+
+Your Eyes In Space holds W only while landed and not paused, releases it on Pause
+or takeoff, and resumes it on Continue. Publish this renderer update before testing
+those controls against its live GitHub Pages URL; local changes alone do not update
+the hosted page. Run `npm test` for the bridge's origin, source and input validation.
+
 ## Controls
 
 | Input | Action |

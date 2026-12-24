@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
-const MODULES = ['js/wgsl/common.js', 'js/wgsl/gen.js', 'js/wgsl/terrain.js', 'js/wgsl/sky.js', 'js/wgsl/post.js', 'js/main.js'];
+const MODULES = ['js/wgsl/common.js', 'js/wgsl/gen.js', 'js/wgsl/terrain.js', 'js/wgsl/sky.js', 'js/wgsl/post.js', 'js/embed-controls.js', 'js/main.js'];
 const SCRIPT_TAG = '<script type="module" src="js/main.js"></script>';
 
 const stripModuleSyntax = (src) => src
