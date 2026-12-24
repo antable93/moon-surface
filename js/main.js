@@ -460,13 +460,12 @@ async function main() {
   });
   addEventListener('keyup', (e) => { keys[e.code] = false; });
   addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
-  canvas.addEventListener('click', () => { if (document.pointerLockElement !== canvas) canvas.requestPointerLock(); });
   let dragging = false;
   canvas.addEventListener('mousedown', (e) => { if (e.button === 2) dragging = true; });
   addEventListener('mouseup', () => { dragging = false; });
   canvas.addEventListener('contextmenu', (e) => e.preventDefault());
   addEventListener('mousemove', (e) => {
-    if (document.pointerLockElement === canvas || dragging) {
+    if (dragging) {
       const k = 0.0022 * cam.fovY / (58 * D2R);
       cam.yaw += e.movementX * k;
       cam.pitch = Math.max(-1.5, Math.min(1.5, cam.pitch - e.movementY * k));

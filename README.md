@@ -19,7 +19,7 @@ Needs a recent Chrome with WebGPU. Heights use `float32-filterable` when the GPU
 
 | Input | Action |
 |---|---|
-| Click | Capture the mouse (Esc releases). Right-drag also looks around. |
+| Right-drag | Look around. |
 | W A S D | Move |
 | Space or E / Q or C | Up / down |
 | Shift | 5x speed |
